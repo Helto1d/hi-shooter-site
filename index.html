@@ -65,6 +65,10 @@
   .btn:hover{text-decoration:none;border-color:var(--gold);color:var(--gold)}
   .btn.primary{background:var(--gold);border-color:var(--gold);color:#17130a}
   .btn.primary:hover{background:#ffd866;color:#17130a}
+  .discuss{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;background:linear-gradient(90deg,rgba(242,195,63,.16),rgba(242,195,63,.04));border:1px solid rgba(242,195,63,.45);border-left:4px solid var(--gold);border-radius:14px;padding:18px 20px}
+  .discuss h3{margin:0 0 4px;font-size:18px;letter-spacing:-.01em}
+  .discuss p{margin:0;color:#d7d0bd;font-size:14px;max-width:720px}
+  @media(max-width:640px){.discuss{flex-direction:column;align-items:flex-start}}
   section{padding:38px 0;border-top:1px solid var(--line)}
   .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}
   .sec-head h2{font-size:clamp(26px,3.4vw,38px);line-height:1.05;margin:0;letter-spacing:-.025em}
@@ -130,6 +134,7 @@
   <div class="wrap nav">
     <div class="brand"><i></i> HI-SHOOTER</div>
     <nav class="navlinks">
+      <a href="#name">Название</a>
       <a href="#status">Статус</a>
       <a href="#classes">Классы</a>
       <a href="#smoker">Смокер</a>
@@ -156,6 +161,13 @@
       <a class="btn primary" href="#status">Что уже готово</a>
       <a class="btn" href="#map">План локации</a>
       <a class="btn" href="#hud">Концепт HUD</a>
+    </div>
+    <div class="discuss" id="name">
+      <div>
+        <h3>Нужно обсудить название</h3>
+        <p>Сейчас режим называется <b>Hi-Shooter</b> — это рабочее название. Надо решить, оставляем его или придумываем финальное: напишите свои варианты и аргументы в обсуждении.</p>
+      </div>
+      <a class="btn primary" href="https://github.com/Helto1d/hi-shooter-site/issues/1" target="_blank" rel="noopener">Обсудить название →</a>
     </div>
   </div>
 
