@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hi-Shooter — статус разработки</title>
+<style>
+  :root{
+    --bg:#070b10;
+    --panel:#0d141b;
+    --panel2:#111a24;
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.16);
+    --text:#f4f1e6;
+    --muted:#93a0ae;
+    --muted2:#6f7c89;
+    --gold:#f2c33f;
+    --gold-soft:rgba(242,195,63,.14);
+    --red:#e5484d;
+    --red-soft:rgba(229,72,77,.14);
+    --cyan:#5cc8ff;
+    --green:#5be08a;
+    --radius:18px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 520px at 8% -8%, rgba(242,195,63,.12), transparent 60%),
+      radial-gradient(800px 480px at 96% -4%, rgba(229,72,77,.11), transparent 60%),
+      radial-gradient(900px 620px at 50% 112%, rgba(92,200,255,.07), transparent 62%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  header.top{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,11,16,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;font-size:13px;text-transform:uppercase;color:var(--text)}
+  .brand i{width:10px;height:10px;border-radius:2px;background:var(--gold);display:inline-block;box-shadow:0 0 18px rgba(242,195,63,.7)}
+  .navlinks{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+  .navlinks a{color:var(--muted);text-decoration:none;transition:color .15s}
+  .navlinks a:hover{color:var(--text)}
+  .hero{padding:74px 0 42px}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:16px}
+  h1{font-size:clamp(46px,8.5vw,92px);line-height:.94;letter-spacing:-.04em;margin:0 0 20px;font-weight:900}
+  h1 span{color:var(--gold)}
+  .lead{max-width:760px;font-size:18px;color:#c6cfd8;margin:0 0 26px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 28px}
+  .chips li{border:1px solid var(--line-strong);background:rgba(255,255,255,.03);border-radius:10px;padding:8px 13px;font-size:13px;color:#d8dfe6}
+  .chips b{color:var(--gold)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--line-strong);color:var(--text);background:rgba(255,255,255,.04)}
+  .btn:hover{text-decoration:none;border-color:var(--gold);color:var(--gold)}
+  .btn.primary{background:var(--gold);border-color:var(--gold);color:#17130a}
+  .btn.primary:hover{background:#ffd866;color:#17130a}
+  section{padding:38px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}
+  .sec-head h2{font-size:clamp(26px,3.4vw,38px);line-height:1.05;margin:0;letter-spacing:-.025em}
+  .sec-head p{margin:0;color:var(--muted);max-width:640px;font-size:15px}
+  .grid{display:grid;gap:16px}
+  .grid.cards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 9px;margin-bottom:12px;border:1px solid transparent}
+  .tag.done{color:var(--green);background:rgba(91,224,138,.12);border-color:rgba(91,224,138,.32)}
+  .tag.wip{color:var(--gold);background:var(--gold-soft);border-color:rgba(242,195,63,.32)}
+  .tag.concept{color:var(--cyan);background:rgba(92,200,255,.12);border-color:rgba(92,200,255,.3)}
+  .tag.plan{color:#d3b6ff;background:rgba(163,119,255,.12);border-color:rgba(163,119,255,.3)}
+  .stats{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .stat{background:var(--panel);padding:18px 20px}
+  .stat b{display:block;font-size:30px;line-height:1.05;color:var(--gold);letter-spacing:-.02em}
+  .stat span{display:block;margin-top:5px;font-size:12px;color:var(--muted)}
+  .team-block{margin-top:26px}
+  .team-title{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .dot.gold{background:var(--gold);box-shadow:0 0 14px rgba(242,195,63,.6)}
+  .dot.red{background:var(--red);box-shadow:0 0 14px rgba(229,72,77,.6)}
+  .team-block.gold .team-title{color:var(--gold)}
+  .team-block.red .team-title{color:#ff9a9e}
+  .classes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .cls{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;border-top:2px solid rgba(242,195,63,.55)}
+  .red .cls{border-top-color:rgba(229,72,77,.65)}
+  .cls-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .cls-head h4{margin:0;font-size:17px}
+  .letter{width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:0 0 auto}
+  .gold .letter{background:var(--gold);color:#17130a}
+  .red .letter{background:rgba(229,72,77,.22);color:#ffb8bb;border:1px solid rgba(229,72,77,.45)}
+  .abilities{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+  .abilities li{font-size:12.5px;color:#cfd6de;display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:baseline}
+  .abilities b{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);font-weight:700}
+  .gold .abilities li b{color:#b89b4c}
+  .red .abilities li b{color:#bd6d71}
+  .feature-list{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:14px;color:#c8d0d9}
+  .feature-list li{display:flex;gap:9px;align-items:flex-start}
+  .feature-list li:before{content:"";width:6px;height:6px;border-radius:2px;background:var(--gold);margin-top:8px;flex:0 0 auto}
+  .split{display:grid;gap:22px;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+  @media(max-width:880px){.split{grid-template-columns:1fr}.navlinks{display:none}}
+  .shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a1118;box-shadow:0 24px 60px -32px rgba(0,0,0,.9)}
+  .shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+  .shot figcaption{padding:10px 14px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+  .two-col{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .note{margin-top:14px;padding:12px 14px;border-left:2px solid var(--gold);background:rgba(242,195,63,.07);border-radius:0 10px 10px 0;color:#d7d0bd;font-size:13px}
+  .roadmap{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .step{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .step .num{font-size:12px;font-weight:800;color:var(--gold);border:1px solid rgba(242,195,63,.35);background:var(--gold-soft);border-radius:8px;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center}
+  .step h3{margin:0 0 4px;font-size:15px}
+  .step p{margin:0;color:var(--muted);font-size:13px}
+  footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted2);font-size:12px}
+  .footrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(3,6,9,.92);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:100%;border-radius:10px;border:1px solid var(--line-strong)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <div class="brand"><i></i> HI-SHOOTER</div>
+    <nav class="navlinks">
+      <a href="#status">Статус</a>
+      <a href="#classes">Классы</a>
+      <a href="#smoker">Смокер</a>
+      <a href="#map">Карта</a>
+      <a href="#hud">HUD</a>
+      <a href="#next">Дальше</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow">Minecraft 1.20.1 · Fabric · Mappet Studio + BBS</div>
+    <h1>Hi-<span>Shooter</span></h1>
+    <p class="lead">Хиро-шутер 5v5 на закрытой базе «Континуум»: Iscariot штурмует объект, BlackShield удерживает его. Здесь собрано, что уже сделано, что в работе и куда движемся дальше.</p>
+    <ul class="chips">
+      <li><b>2</b> команды × 5 классов</li>
+      <li><b>10</b> игроков</li>
+      <li><b>3</b> уровня: подвал + два этажа</li>
+      <li><b>3</b> спота плента</li>
+      <li><b>5</b> входов атаки</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn primary" href="#status">Что уже готово</a>
+      <a class="btn" href="#map">План локации</a>
+      <a class="btn" href="#hud">Концепт HUD</a>
+    </div>
+  </div>
+
+  <section id="status">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Что уже есть</h2>
+        <p>Актуальное состояние на 22 декабря 2026 года. Статусы: готово, в работе, концепт, запланировано.</p>
+      </div>
+      <div class="grid cards">
+        <div class="card">
+          <span class="tag done">Готово</span>
+          <h3>Фаза 1 — выбор классов</h3>
+          <p>Экран выбора класса для Iscariot и BlackShield: две темы, карточки 10 классов, тултипы, подтверждение. В игре проверены открытие UI, цвета, закрытие по Esc и применение характеристик.</p>
+        </div>
+        <div class="card">
+          <span class="tag wip">В работе</span>
+          <h3>Классы и способности</h3>
+          <p>В <code>class_abilities.js</code> есть <code>CLASS_DATA</code>, <code>attrs</code>, <code>abilityCfg</code> и хендлеры активок с кулдаунами и состояниями. Полные киты «пассивка + активка + ульта» спроектированы и ждут переноса в скрипты.</p>
+        </div>
+        <div class="card">
+          <span class="tag concept">Концепт</span>
+          <h3>Смокер и раскид дыма</h3>
+          <p>По одному Смокеру в каждой команде — вместо Диверсанта у Iscariot и Огнемётчика у BlackShield. Механика раскида дыма как у контроллеров Valorant, с наведением по прицелу или кликом по карте через Mappet UI.</p>
+        </div>
+        <div class="card">
+          <span class="tag plan">План готов</span>
+          <h3>Локация «Континуум»</h3>
+          <p>Схематичный план: подвал (−1), 1 этаж и 2 этаж с зонами A/B/C. 3 спота плента, 5 входов атаки, 2 лифта, 1 лестница, вентиляция. Для UI-карты потребуется ортогональный рендер и привязка координат.</p>
+        </div>
+        <div class="card">
+          <span class="tag concept">Концепт</span>
+          <h3>HUD в FigCraft</h3>
+          <p>Макет 1920×1080: счёт и таймер, киллфид, здоровье и броня, способности, оружие/патроны со спрайтами TaCZ, прицел. Иконки классов, кредиты и миникарта из макета убраны.</p>
+        </div>
+        <div class="card">
+          <span class="tag done">Готово</span>
+          <h3>База знаний</h3>
+          <p>Заметки Obsidian разбиты на тематические файлы: классы, полные киты, Смокер, карта, миникарта, HUD, реализация в Mappet, проект и локация. Ссылки проверены.</p>
+        </div>
+      </div>
+
+      <div class="stats" style="margin-top:22px">
+        <div class="stat"><b>10</b><span>классов: Iscariot и BlackShield</span></div>
+        <div class="stat"><b>1+1+1</b><span>пассивка · активка · ульта</span></div>
+        <div class="stat"><b>2×5</b><span>игроков в матче</span></div>
+        <div class="stat"><b>154</b><span>слоя в макете HUD FigCraft</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="classes">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Классы</h2>
+        <p>Формат каждого класса: пассивка, активка с кулдауном и ульта с общим зарядом 0–100 от урона и действий на пленте. Цифры стартовые — подстраиваются под комнаты 21–53 блока.</p>
+      </div>
+
+      <div class="team-block gold">
+        <h3 class="team-title"><span class="dot gold"></span> Iscariot · атака</h3>
+        <div class="classes">
+          <article class="cls">
+            <div class="cls-head"><h4>Штурмовик</h4><span class="letter">Ш</span></div>
+            <ul class="abilities">
+              <li><b>Пассив</b><span>«Инерция» — после 2 с бега «Таран» +1 к радиусу и +25% урона.</span></li>
+              <li><b>Актив</b><span>«Таран» — импульс 4 бл: отбрасывание, 2–3 урона, 2 с resistance. КД 20 с.</span></li>
+              <li><b>Ульта</b><span>«Пробой» — 5 с: союзники в 6 бл +20% скорости, игнор замедления и отбрасывания, себе resistance II.</span></li>
+            </ul>
+          </article>
+          <article class="cls">
+            <div class="cls-head"><h4>Смокер</h4><span class="letter">С</span></div>
+            <ul class="abilities">
+              <li><b>Пассив</b><span>«Свой в дыму» — союзники в твоём дыму не подсвечиваются и +10% скорости; враги — slowness I.</span></li>
+              <li><b>Актив</b><span>«Раскид» — 2 заряда, сфера в точку до 16 бл через 1 с: радиус 3,5 бл, 8 с. КД 20 с/заряд.</span></li>
+              <li><b>Ульта</b><span>«Дымовая завеса» — 3 сферы по выбранным точкам (радиус 4 бл, 10 с).</span></li>
+            </ul>
+          </article>
+          <article class="cls">
+            <div class="cls-head"><h4>Хакер</h4><span class="letter">Х</span></div>
+            <ul class="abilities">
+              <li><b>Пассив</b><span>«Скрипт-червь» — враги под дебаффом получают glowing на 2 с.</span></li>
+              <li><b>Актив</b><span>«Взлом» — радиус 6 бл, 8 с: slowness II и weakness. КД 32 с.</span></li>
+              <li><b>Ульта</b><span>«Перегрузка сети» — 5 с в радиусе 8 бл враги не могут использовать активки.</span></li>
+            </ul>
+          </article>
+          <article class="cls">
+            <div class="cls-head"><h4>Разведчик</h4><span class="letter">Р</span></div>
+            <ul class="abilities">
+              <li><b>Пассив</b><span>«Лёгкий шаг» — +10% скорости, бег бесшумный.</span></li>
+              <li><b>Актив</b><span>«Рывок» — 4 с speed II + invisibility. КД 20 с.</span></li>
+              <li><b>Ульта</b><span>«Призрачный отряд» — 5 с невидимость себе и союзникам в 4 бл.</span></li>
+            </ul>
+          </article>
+          <article class="cls">
+            <div class="cls-head"><h4>Медик</h4><span class="letter">М</span></div>
+            <ul class="abilities">
+              <li><b>Пассив</b><span>«Полевой уход» — +20% к получаемому лечению у союзников в 4 бл.</span></li>
+              <li><b>Актив</b><span>«Инъекция» — лечит одного союзника в 6 бл на 10 HP и снимает замедление/слабость. КД 22 с.</span></li>
+              <li><b>Ульта</b><span>«Реанимация» — союзники в 8 бл поднимаются до 60% HP + 3 с resistance.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="team-block red">
+        <h3 class="team-title"><span class="dot red"></span> BlackShield · оборона</h3>
+        <div class="classes">
+          <article class="cls">
+            <div class="cls-head"><h4>Гвардеец</h4><span class="letter">Г</span></div>
+            <ul class="abilities">
+              <li><b>Пассив</b><span>«Упор» — kbResist 50%, замедление действует на 20% меньше.</span></li>
+              <li><b>Актив</b><span>«Бастион» — 6 с resistance II + иммунитет к отбрасыванию. КД 30 с.</span></li>
+              <li><b>Ульта</b><span>«Несокрушимый» — 8 с +40% HP, союзники в 5 бл — resistance I и без отбрасывания.</span></li>
+            </ul>
+          </article>
+          <article class="cls">
+            <div class="cls-head"><h4>Смокер</h4><span class="letter">С</span></div>
+            <ul class="abilities">
+              <li><b>Пассив</b><span>«Плотный дым» — сферы на 20% больше и на 1 с дольше, враги в дыму −10% скорости.</span></li>
+              <li><b>Актив</b><span>«Раскид» — 2 заряда, точка до 14 бл, сфера 4 бл, 10 с. КД 22 с/заряд.</span></li>
+              <li><b>Ульта</b><span>«Тотальный смог» — большая сфера радиусом 6 бл на 12 с.</span></li>
+            </ul>
+          </article>
+          <article class="cls">
+            <div class="cls-head"><h4>Инженер</h4><span class="letter">И</span></div>
+            <ul class="abilities">
+              <li><b>Пассив</b><span>«Полевая сборка» — турель живёт на 30% дольше.</span></li>
+              <li><b>Актив</b><span>«Автотурель» — 15 с, прямая наводка по лучу 5 бл: 1–2 урона + slowness. КД 38 с.</span></li>
+              <li><b>Ульта</b><span>«Крепость» — усиленная турель на 12 с: урон ×2, дальность 7 бл.</span></li>
+            </ul>
+          </article>
+          <article class="cls">
+            <div class="cls-head"><h4>Оперативник</h4><span class="letter">О</span></div>
+            <ul class="abilities">
+              <li><b>Пассив</b><span>«Метка наблюдателя» — атаковавшие его враги подсвечиваются на 2 с.</span></li>
+              <li><b>Актив</b><span>«Сканирование» — glowing врагов в радиусе 10 бл на 4 с. КД 25 с.</span></li>
+              <li><b>Ульта</b><span>«Перехват» — снимает glowing с союзников и на 5 с запрещает врагам новые подсветки.</span></li>
+            </ul>
+          </article>
+          <article class="cls">
+            <div class="cls-head"><h4>Медик</h4><span class="letter">М</span></div>
+            <ul class="abilities">
+              <li><b>Пассив</b><span>«Стерильность» — союзники в 4 бл на 20% меньше страдают от дебаффов.</span></li>
+              <li><b>Актив</b><span>«Живой щит» — союзникам в 8 бл absorption 8 HP на 5 с. КД 22 с.</span></li>
+              <li><b>Ульта</b><span>«Полевой госпиталь» — 6 с союзники в 8 бл получают absorption 10 HP + resistance I.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="note">Снайпер не используется: локация закрытая, длинных линий нет. Его роль закрыта Смокером и короткодистанционными активками.</div>
+    </div>
+  </section>
+
+  <section id="smoker">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Смокер и раскид дыма</h2>
+        <p>По одному Смокеру в каждой команде: у Iscariot вместо Диверсанта, у BlackShield вместо Огнемётчика.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <span class="tag concept">Механика</span>
+          <h3>Как работает «Раскид»</h3>
+          <ul class="feature-list">
+            <li>2 заряда, восстановление 20–22 с на заряд.</li>
+            <li>Точка до 14–16 бл: по прицелу или кликом по карте этажа.</li>
+            <li>Сфера появляется через 1 с, радиус 3,5–4 бл, живёт 8–10 с.</li>
+            <li>Дым двусторонний: скрывает и своих, и чужих.</li>
+            <li>Внутри: darkness/blindness, снимает glowing; «Сканирование» и «Метка» не видят целей.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag wip">Риски и рамки</span>
+          <h3>Почему не имба</h3>
+          <ul class="feature-list">
+            <li>Задержка 1 с — враг успевает выйти из зоны.</li>
+            <li>Ограничение: 16 бл и один этаж, без «дыма через весь комплекс».</li>
+            <li>У атаки пропадает вскрытие стен/дверей — выносим в механику окружения (термит/лом/взлом Хакера).</li>
+            <li>Два Смокера в 5v5 дают сильный контроль обзора — держим это в балансе.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="map">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Карта локации</h2>
+        <p>База «Континуум»: подвал (−1), 1 этаж и 2 этаж с зонами A — администрация, B — связь и серверы, C — безопасность.</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/map.png" alt="План локации «Континуум»: подвал, 1 этаж и 2 этаж" data-lightbox>
+        <figcaption>План локации: 2 этажа и подвал. Клик — открыть крупнее.</figcaption>
+      </figure>
+      <div class="grid cards" style="margin-top:16px">
+        <div class="card">
+          <h3>Споты плента</h3>
+          <p><b>A</b> — мастерская (1 этаж) · <b>B</b> — серверная (2 этаж) · <b>C</b> — приёмная (2 этаж).</p>
+        </div>
+        <div class="card">
+          <h3>Входы атаки</h3>
+          <p>Парадный, разгрузка, служебная дверь (1 этаж), тех. люк (подвал), пожарная лестница (2 этаж, зона C).</p>
+        </div>
+        <div class="card">
+          <h3>Вертикаль и вентиляция</h3>
+          <p>2 лифта и 1 лестница; лифты зависят от аварийного питания в электрощитовой. Вентиляция почти везде, кроме зоны A на 2 этаже.</p>
+        </div>
+        <div class="card">
+          <h3>Карта для дыма</h3>
+          <p>План схематичный. Для выбора точки в Mappet UI нужен ортогональный рендер реальной постройки и привязка <code>Xmin..Xmax / Zmin..Zmax</code>.</p>
+        </div>
+      </div>
+      <div class="note">Миникарта в HUD пока под вопросом: из макета убрана, варианты — показывать по Tab/при закладке плента или заменить компасом и метками на объективе.</div>
+    </div>
+  </section>
+
+  <section id="hud">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Концепт HUD</h2>
+        <p>Макет 1920×1080 в FigCraft. Тёмная тема, золото Iscariot и красный BlackShield.</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/hud.png" alt="Концепт внутриигрового HUD Hi-Shooter" data-lightbox>
+        <figcaption>HUD • Hi-Shooter • 1920×1080 — актуальная версия. Клик — открыть крупнее.</figcaption>
+      </figure>
+      <div class="split" style="margin-top:18px">
+        <div class="card">
+          <span class="tag concept">В макете</span>
+          <h3>Что есть</h3>
+          <ul class="feature-list">
+            <li>Счёт команд и таймер раунда по центру сверху.</li>
+            <li>Киллфид с именами и спрайтами оружия TaCZ.</li>
+            <li>Здоровье и броня слева снизу.</li>
+            <li>Способности: пассивка, Q «Раскид», F «Плент», X «Завеса» с зарядом.</li>
+            <li>Оружие и патроны: AK-47 и M1911, счётчики запаса.</li>
+            <li>Прицел и затемнённый фон-плейсхолдер.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag plan">Планы</span>
+          <h3>Полная замена ванильного HUD</h3>
+          <ul class="feature-list">
+            <li>F1 скрывает ванильный HUD, но не руку и не оружие в руках.</li>
+            <li>HUD-сцены Mappet рисуют свой оверлей, но ванильный не отключают.</li>
+            <li>Основной путь — клиентский Fabric-мод: Mixin на InGameHud скрывает ванильные слои и рисует HUD из ассетов макета.</li>
+            <li>Убраны иконки классов в счёте, кредиты и миникарта.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="next">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Что дальше</h2>
+        <p>Ближайший план работ по режиму.</p>
+      </div>
+      <div class="roadmap">
+        <div class="step"><span class="num">01</span><div><h3>Полные киты в скрипты</h3><p>Перенести пассивки и ульты 10 классов в <code>CLASS_DATA</code>, добавить заряд ульты и хендлеры.</p></div></div>
+        <div class="step"><span class="num">02</span><div><h3>Смокер в игру</h3><p>Заменить Снайпера/Диверсанта/Огнемётчика в <code>TEAMS</code>, <code>CLASS_DATA</code> и <code>ABILITY_HANDLERS</code>.</p></div></div>
+        <div class="step"><span class="num">03</span><div><h3>Карта выбора точки</h3><p>Ортогональный рендер этажей, <code>ui.click()</code> → <code>normX/normY</code> → координаты X/Z, проверка зоны и дальности.</p></div></div>
+        <div class="step"><span class="num">04</span><div><h3>Fabric-мод HUD</h3><p>Скрыть ванильные слои через Mixin и отрисовать кастомный HUD по макету.</p></div></div>
+        <div class="step"><span class="num">05</span><div><h3>Тест на карте</h3><p>Пройти проёмы, лифты и вентиляцию, проверить баланс способностей на 5v5.</p></div></div>
+        <div class="step"><span class="num">06</span><div><h3>Обновлять страницу</h3><p>Сайт — живая витрина: после этапов обновляем статусы и скриншоты.</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footrow">
+    <span>Hi-Shooter · статус разработки · 22.12.2026</span>
+    <span>Собрано из заметок Obsidian и скриптов Mappet</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script>
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('img');
+  document.querySelectorAll('[data-lightbox]').forEach(img => {
+    img.addEventListener('click', () => {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
